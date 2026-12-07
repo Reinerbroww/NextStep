@@ -24,7 +24,7 @@ export default function PlanPage() {
   const steps = flow.plan ?? [];
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col py-16">
+    <div className="mx-auto flex w-full max-w-[720px] flex-col py-10 sm:py-16">
       <p className="text-xs font-semibold uppercase tracking-widest text-muted">
         Your Plan
       </p>
@@ -33,7 +33,7 @@ export default function PlanPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-muted">
           Goal
         </p>
-        <p className="mt-2 text-2xl font-bold leading-9 tracking-tight text-foreground">
+        <p className="mt-2 text-xl font-bold leading-8 tracking-tight text-foreground sm:text-2xl sm:leading-9">
           {flow.goal}
         </p>
       </div>
@@ -62,7 +62,7 @@ export default function PlanPage() {
                 <span className="text-sm font-semibold text-muted">
                   {step.number}
                 </span>
-                <div className="flex flex-1 flex-col gap-1">
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <span
                     className={`text-xs font-semibold uppercase tracking-widest ${
                       step.status === "current" ? "text-primary" : "text-muted"
@@ -75,7 +75,7 @@ export default function PlanPage() {
                         : "Up next"}
                   </span>
                   <span
-                    className={`text-lg font-medium leading-7 ${
+                    className={`text-base font-medium leading-6 sm:text-lg sm:leading-7 ${
                       step.status === "completed"
                         ? "text-muted line-through"
                         : "text-foreground"
@@ -88,21 +88,26 @@ export default function PlanPage() {
                       {step.description}
                     </span>
                   ) : null}
+                  {step.nextStep ? (
+                    <span className="mt-1 text-xs font-semibold uppercase tracking-widest text-primary sm:hidden">
+                      View detail →
+                    </span>
+                  ) : null}
                 </div>
                 {step.nextStep ? (
-                  <span className="shrink-0 text-xs font-semibold uppercase tracking-widest text-secondary">
+                  <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-widest text-secondary sm:inline">
                     View detail
                   </span>
                 ) : null}
               </>
             );
             return (
-              <div key={step.number} className="flex items-baseline gap-6 py-6">
+              <div key={step.number} className="flex items-baseline gap-4 py-5 sm:gap-6 sm:py-6">
                 {step.nextStep ? (
                   <Link
                     href={href}
                     title="View saved detail"
-                    className="group flex w-full items-baseline gap-6 text-left transition-opacity hover:opacity-80"
+                    className="group flex w-full items-baseline gap-4 text-left sm:gap-6 transition-opacity hover:opacity-80"
                   >
                     {inner}
                   </Link>
@@ -115,7 +120,7 @@ export default function PlanPage() {
         </div>
       )}
 
-      <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col items-stretch gap-3 sm:mt-12 sm:flex-row sm:items-center sm:gap-4">
         <Button href="/next" variant="primary" size="lg">
           Start Next Step
         </Button>

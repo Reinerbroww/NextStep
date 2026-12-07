@@ -308,7 +308,7 @@ export default function HistoryButton() {
     }
 
     return (
-      <ul className="max-h-80 overflow-y-auto">
+      <ul className="max-h-[60dvh] overflow-y-auto sm:max-h-80">
         {entries.map((e) => (
           <li key={e.id}>
             <button
@@ -360,7 +360,7 @@ export default function HistoryButton() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-14 z-50 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-border bg-background">
+        <div className="fixed inset-x-4 top-16 z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-md border border-border bg-background shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-14 sm:w-80 sm:shadow-none">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">
               {user === null ? t.auth.login : t.history.title}

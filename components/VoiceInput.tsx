@@ -425,7 +425,7 @@ export default function VoiceInput({
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         {supported ? (
           <button
             type="button"
@@ -474,7 +474,7 @@ export default function VoiceInput({
               onChange={(e) => setVoiceLocale(e.target.value)}
               disabled={listening}
               aria-label="Voice language"
-              className="h-10 rounded-md border border-border bg-background px-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none"
+              className="h-10 max-w-full rounded-md border border-border bg-background px-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none"
             >
               <option value="en-US">English</option>
               <option value="id-ID">Bahasa Indonesia</option>
@@ -488,7 +488,7 @@ export default function VoiceInput({
       </div>
 
       {supported ? (
-        <p className="max-w-[320px] text-xs leading-5 text-muted">
+        <p className="max-w-[320px] break-words text-xs leading-5 text-muted">
           {statusText}
         </p>
       ) : (
@@ -498,10 +498,10 @@ export default function VoiceInput({
       )}
 
       {hint ? (
-        <p className="max-w-[320px] text-xs leading-5 text-muted">{hint}</p>
+        <p className="max-w-[320px] break-words text-xs leading-5 text-muted">{hint}</p>
       ) : null}
       {voiceError ? (
-        <p className="max-w-[320px] text-xs leading-5 text-danger">{voiceError}</p>
+        <p className="max-w-[320px] break-words text-xs leading-5 text-danger">{voiceError}</p>
       ) : null}
     </div>
   );

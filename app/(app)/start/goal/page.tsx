@@ -223,7 +223,7 @@ function GoalFlow({
 
       {question ? (
         <div className="mt-8 border-t border-border pt-8">
-          <p className="text-2xl font-bold leading-9 tracking-tight text-foreground">
+          <p className="text-xl font-bold leading-8 tracking-tight text-foreground sm:text-2xl sm:leading-9">
             {question}
           </p>
           <label
@@ -240,8 +240,8 @@ function GoalFlow({
             className="mt-3 min-h-[120px] w-full resize-none rounded-md border border-border bg-background p-4 text-base leading-6 text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
           />
           <div className="mt-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <VoiceInput value={answer} onChange={setAnswer} />
-            <div className="flex flex-wrap items-center gap-3">
+            <VoiceInput value={answer} onChange={setAnswer} className="min-w-0" />
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 onClick={handleClarify}
                 disabled={!answer.trim() || loading}
@@ -265,7 +265,7 @@ function GoalFlow({
         </div>
       ) : (
         <>
-          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-4xl sm:leading-tight">
             {goal || "..."}
           </h1>
 
@@ -295,7 +295,7 @@ function GoalFlow({
       {error ? <p className="mt-4 text-sm text-danger">{error}</p> : null}
 
       {!question ? (
-        <div className="mt-12 flex flex-wrap items-center gap-4">
+        <div className="mt-10 flex flex-col items-stretch gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <button
             onClick={() => {
               const el = document.getElementById("goal");
@@ -368,7 +368,7 @@ export default function GoalPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col py-16">
+    <div className="mx-auto flex w-full max-w-[720px] flex-col py-10 sm:py-16">
       <nav className="flex items-center text-sm text-secondary">
         <Link
           href="/start"

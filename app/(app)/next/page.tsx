@@ -211,7 +211,7 @@ function NextStepView() {
   const loading = !allDone && isCurrentTarget && !guidance;
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-col py-16">
+    <div className="mx-auto flex w-full max-w-[720px] flex-col py-10 sm:py-16">
       <nav className="flex items-center justify-between text-sm text-secondary">
         <Link
           href="/plan"
@@ -227,7 +227,7 @@ function NextStepView() {
       </nav>
 
       {plan.length > 1 ? (
-        <nav aria-label="Steps" className="mt-8 flex flex-wrap items-center gap-2">
+        <nav aria-label="Steps" className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8">
           {plan.map((s) => {
             const active = s.number === target?.number;
             return (
@@ -252,13 +252,13 @@ function NextStepView() {
         </nav>
       ) : null}
 
-      <div className="mt-16">
+      <div className="mt-10 sm:mt-16">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted">
           Next Step
         </p>
 
         {loading && !error ? (
-          <p className="mt-6 flex items-center gap-3 text-2xl font-semibold tracking-tight text-foreground">
+          <p className="mt-6 flex items-center gap-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             <Spinner className="h-5 w-5" />
             Finding your next step...
           </p>
@@ -267,11 +267,11 @@ function NextStepView() {
             We couldn&apos;t find your next step.
           </p>
         ) : allDone ? (
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-6 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
             All steps are complete.
           </h1>
         ) : guidance ? (
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-6 text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-4xl sm:leading-tight">
             {guidance}
           </h1>
         ) : target ? (
@@ -304,7 +304,7 @@ function NextStepView() {
         <div className="mt-12 border-t border-border" />
 
         {allDone ? (
-          <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-6">
             <Link
               href="/progress"
               className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-primary-hover active:bg-primary-active"
@@ -327,7 +327,7 @@ function NextStepView() {
               className={
                 busy || loading
                   ? "pointer-events-none inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-md border border-border px-5 text-xs font-semibold tracking-wide text-muted sm:w-auto"
-                  : "inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-primary-hover active:bg-primary-active"
+                  : "inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
               }
             >
               {busy ? (
@@ -342,7 +342,7 @@ function NextStepView() {
             {error ? (
               <button
                 onClick={handleRetry}
-                className="mt-4 inline-flex h-11 items-center justify-center rounded-md border border-border px-5 text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-md border border-border px-5 sm:w-auto text-xs font-semibold tracking-wide text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 Try again
               </button>

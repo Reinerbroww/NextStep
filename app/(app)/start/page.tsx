@@ -59,7 +59,7 @@ export default function StartPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center py-16">
+    <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center py-10 sm:py-16">
       <nav className="flex items-center text-sm text-secondary">
         <Link
           href="/"
@@ -69,7 +69,7 @@ export default function StartPage() {
         </Link>
       </nav>
 
-      <h1 className="mt-10 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h1 className="mt-8 text-3xl font-bold tracking-tight sm:mt-10 text-foreground sm:text-4xl">
         {t.start.title}
       </h1>
       <p className="mt-3 text-base leading-6 text-secondary">
@@ -99,16 +99,16 @@ export default function StartPage() {
         </p>
       ) : null}
 
-      <div className="mt-6 flex items-end justify-between gap-6">
-        <VoiceInput value={text} onChange={setText} />
+      <div className="mt-6 flex flex-col-reverse gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <VoiceInput value={text} onChange={setText} className="min-w-0" />
 
         <button
           onClick={handleContinue}
           disabled={!text.trim() || loading}
           className={
             text.trim() && !loading
-              ? "inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-primary-hover active:bg-primary-active"
-              : "pointer-events-none inline-flex h-11 cursor-not-allowed items-center justify-center rounded-md border border-border px-5 text-xs font-semibold tracking-wide text-muted"
+              ? "inline-flex h-11 w-full shrink-0 items-center justify-center rounded-md bg-primary px-5 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-primary-hover active:bg-primary-active sm:w-auto"
+              : "pointer-events-none inline-flex h-11 w-full shrink-0 cursor-not-allowed items-center justify-center rounded-md border border-border px-5 text-xs font-semibold tracking-wide text-muted sm:w-auto"
           }
         >
           {loading ? (

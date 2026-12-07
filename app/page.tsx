@@ -13,14 +13,14 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="h-16 border-b border-border">
-        <nav className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
+        <nav className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" className="flex h-12 items-center transition-opacity hover:opacity-80">
             <Image
               src="/logo.png"
               alt="NextStep"
               width={48}
               height={48}
-              className="h-12 w-auto"
+              className="h-10 w-auto sm:h-12"
               priority
             />
           </Link>
@@ -32,18 +32,20 @@ export default function Home() {
               {t.nav.privacy}
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <HistoryButton />
             <LanguageToggle />
-            <Button href="/start" variant="primary" size="sm">
-              {t.nav.startHere}
-            </Button>
+            <span className="hidden min-[400px]:block">
+              <Button href="/start" variant="primary" size="sm">
+                {t.nav.startHere}
+              </Button>
+            </span>
           </div>
         </nav>
       </header>
 
       <main className="flex flex-1 flex-col">
-        <section className="mx-auto w-full max-w-[720px] px-4 py-24 sm:px-6 sm:py-32">
+        <section className="mx-auto w-full max-w-[720px] px-4 py-16 sm:px-6 sm:py-32">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">
             {t.landing.tagline}
           </p>

@@ -11,6 +11,7 @@ import {
   clearFlow,
   wasFlowCleared,
   isGoalComplete,
+  fetchLatestSession,
 } from "@/lib/flow";
 import Spinner from "@/components/Spinner";
 
@@ -24,11 +25,10 @@ export default function ProgressPage() {
       let cancelled = false;
       (async () => {
         try {
-          const res = await fetch("/api/session");
-          const data = await res.json();
+          const saved = await fetchLatestSession();
           if (cancelled) return;
-          if (data?.flow && data.flow.goal) {
-            saveFlow(data.flow);
+          if (saved) {
+            saveFlow(saved);
           } else {
             router.replace("/start");
           }

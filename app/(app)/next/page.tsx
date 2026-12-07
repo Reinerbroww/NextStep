@@ -13,6 +13,7 @@ import {
   currentStepOf,
   attachStepGuidance,
   isGoalComplete,
+  fetchLatestSession,
   type FlowState,
   type PlanStep,
 } from "@/lib/flow";
@@ -55,11 +56,9 @@ function NextStepView() {
       let cancelled = false;
       (async () => {
         try {
-          const res = await fetch("/api/session");
-          const data = await res.json();
+          const saved = await fetchLatestSession();
           if (cancelled) return;
-          if (data?.flow && data.flow.goal) {
-            const saved = data.flow as FlowState;
+          if (saved) {
             const cur = currentStepOf(saved);
             if (cur && saved.nextStep && !cur.nextStep) {
               // Heal sessions saved before per-step guidance existed.

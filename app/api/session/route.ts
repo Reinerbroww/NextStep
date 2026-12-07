@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { upsertSession, latestSession, upsertHistory } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
+
+export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   let sessionKey: string;
@@ -15,7 +18,7 @@ export async function POST(req: Request) {
     );
   }
 
-  if (!sessionKey || !flow) {
+  if (!sessionKey || sessionKey.length > 100 || !flow) {
     return NextResponse.json(
       { error: "sessionKey and flow are required." },
       { status: 400 },
@@ -23,8 +26,14 @@ export async function POST(req: Request) {
   }
 
   try {
-    await upsertSession(sessionKey, flow);
-    await upsertHistory(sessionKey, flow);
+    // Guests can save too (no account needed); signed-in users own their rows.
+    const user = await getCurrentUser();
+    const userId = user?.id ?? null;
+    const saved = await upsertSession(sessionKey, flow, userId);
+    if (!saved) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+    await upsertHistory(sessionKey, flow, userId);
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(
@@ -34,10 +43,13 @@ export async function POST(req: Request) {
   }
 }
 
+// ?key= loads that session if it is unowned or the caller's own; otherwise
+// a signed-in user gets their most recent session and a guest gets nothing.
 export async function GET(req: Request) {
   const key = new URL(req.url).searchParams.get("key") ?? undefined;
   try {
-    const row = await latestSession(key);
+    const user = await getCurrentUser();
+    const row = await latestSession(key, user?.id ?? null);
     return NextResponse.json(
       row ?? { sessionKey: null, flow: null },
     );

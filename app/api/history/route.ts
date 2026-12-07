@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
 import { listHistory, clearHistory } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
 
+// History belongs to an account: guests get 401 and are asked to sign in.
 export async function GET() {
   try {
-    const entries = await listHistory();
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: "auth_required" }, { status: 401 });
+    }
+    const entries = await listHistory(user.id);
     return NextResponse.json({ entries });
   } catch (err) {
     return NextResponse.json(
@@ -18,7 +24,11 @@ export async function GET() {
 
 export async function DELETE() {
   try {
-    await clearHistory();
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json({ error: "auth_required" }, { status: 401 });
+    }
+    await clearHistory(user.id);
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(

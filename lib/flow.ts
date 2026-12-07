@@ -63,9 +63,65 @@ function sessionId(): string {
   return random;
 }
 
+// Session keys this browser created, newest last. Used to restore the latest
+// guest session and to move guest sessions into an account on sign-in.
+const KNOWN_KEYS = "nextstep-known-sessions";
+
+function readKnownKeys(): string[] {
+  try {
+    const raw = window.localStorage.getItem(KNOWN_KEYS);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((k) => typeof k === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberKey(key: string): void {
+  try {
+    const list = readKnownKeys().filter((k) => k !== key);
+    list.push(key);
+    window.localStorage.setItem(KNOWN_KEYS, JSON.stringify(list.slice(-50)));
+  } catch {
+    // localStorage may be unavailable (private mode); nothing to remember.
+  }
+}
+
+export function knownSessionKeys(): string[] {
+  if (typeof window === "undefined") return [];
+  return readKnownKeys();
+}
+
+// Called after sign-in claimed the keys, and on sign-out so the next person
+// using this browser cannot pick up the previous user's sessions.
+export function forgetKnownSessionKeys(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(KNOWN_KEYS);
+  } catch {
+    // Ignore.
+  }
+}
+
+// Fetches the most recent saved session this browser may open (its own
+// latest guest session, or the signed-in user's latest) and pins this tab
+// to it so further edits update the same row instead of creating a copy.
+export async function fetchLatestSession(): Promise<FlowState | null> {
+  const keys = knownSessionKeys();
+  const last = keys[keys.length - 1];
+  const res = await fetch(
+    last ? `/api/session?key=${encodeURIComponent(last)}` : "/api/session",
+  );
+  const data = await res.json();
+  if (!data?.flow?.goal || typeof data.sessionKey !== "string") return null;
+  adoptSession(data.sessionKey);
+  return data.flow as FlowState;
+}
+
 // Best-effort save to Postgres so the session survives a browser restart.
 async function persistFlow(state: FlowState): Promise<void> {
   try {
+    rememberKey(sessionId());
     await fetch("/api/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
